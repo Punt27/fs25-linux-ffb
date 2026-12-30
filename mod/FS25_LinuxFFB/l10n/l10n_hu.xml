@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Be"/>
+        <text name="linuxFFB_off" text="Ki"/>
+        <text name="linuxFFB_default" text="Alapérték: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Be- vagy kikapcsolja a kormányra ható összes erőt."/>
+        <text name="linuxFFB_strength" text="Teljes erősség"/>
+        <text name="linuxFFB_strength_info" text="Mindenre hat: az alábbi összes erőt ezzel szorozza. Példa: 60 % középre húzás 35 % teljes erősségnél 21 % kormányerőt ad."/>
+        <text name="linuxFFB_centering" text="Középre húzás menet közben"/>
+        <text name="linuxFFB_centering_info" text="Milyen erősen húz a kormány középre vezetés közben. A sebességgel nő, szántón és havon gyengébb."/>
+        <text name="linuxFFB_centering_still" text="Középre húzás álló helyzetben"/>
+        <text name="linuxFFB_centering_still_info" text="Milyen erősen húz a kormány középre, ha a jármű áll."/>
+        <text name="linuxFFB_damping" text="Kormány nehézsége"/>
+        <text name="linuxFFB_damping_info" text="Ellenállás forgatáskor. Magasabb: nehezebb és nyugodtabb, alacsonyabb: könnyebb."/>
+        <text name="linuxFFB_engine_off" text="Nehézség leállított motornál"/>
+        <text name="linuxFFB_engine_off_info" text="Milyen nehéz a kormány szervo nélkül, ha a jármű leállított motorral áll."/>
+        <text name="linuxFFB_bumps" text="Egyenetlenségek"/>
+        <text name="linuxFFB_bumps_info" text="Rántások balra vagy jobbra, amikor a kerekek egyenetlen talajon haladnak."/>
+        <text name="linuxFFB_impacts" text="Ütések"/>
+        <text name="linuxFFB_impacts_info" text="Rövid lökés ütközéskor és kemény földet éréskor."/>
+        <text name="linuxFFB_rough_ground" text="Durva talaj"/>
+        <text name="linuxFFB_rough_ground_info" text="Finom rázkódás a talajtól. Úton szinte semmi, szántón a legerősebb."/>
+        <text name="linuxFFB_engine" text="Motorrezgés"/>
+        <text name="linuxFFB_engine_info" text="A járó motor rezgése. A terheléssel nő, a sebességgel csökken."/>
+        <text name="linuxFFB_invert" text="Egyenetlenségek megfordítása"/>
+        <text name="linuxFFB_invert_info" text="Kapcsolja be, ha az egyenetlenségek rossz irányba húzzák a kormányt."/>
+    </texts>
+</l10n>

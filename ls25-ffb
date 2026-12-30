@@ -1,0 +1,574 @@
+#!/usr/bin/env python3
+"""Force feedback for Farming Simulator 25 on Linux.
+
+Reads the vehicle data written by the mod FS25_LinuxFFB and turns it into forces on the wheel.
+All settings are in the game: Settings > General > Force Feedback (Linux).
+
+  ls25-ffb --install       set up everything: mod, program and automatic start
+  ls25-ffb --uninstall     remove it again
+  ls25-ffb                 run until stopped
+  ls25-ffb -- COMMAND ...  start the game and stop together with it, for people who prefer
+                           a Steam launch option to the automatic start
+  ls25-ffb --test          show data and forces without moving the wheel
+
+Environment: LS25_FFB_DATA  path of modSettings/FS25_LinuxFFB.txt, if it is not found
+             LS25_FFB_WHEEL event device of the wheel, e.g. /dev/input/by-id/...-event-joystick
+
+Force model inspired by ffb-server and FS22_WheelFFB (egeSlop, MIT license).
+"""
+import fcntl
+import glob
+import math
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+APPID = "2300320"  # Farming Simulator 25 on Steam
+DATA_FILE = ("pfx/drive_c/users/steamuser/Documents/My Games/FarmingSimulator2025/"
+             "modSettings/FS25_LinuxFFB.txt")
+STALE_S = 0.4      # no new data for this long: forces off (game frozen or closed)
+RAMP_S = 1.5       # forces fade in over this time, so the wheel never jumps
+TICK_S = 0.01      # main loop interval while driving
+
+# Used only until the game has sent its settings. Same defaults as in LinuxFFBSettings.lua.
+DEFAULTS = {
+    "strength": 0.35, "centering": 0.6, "centering_still": 0.08, "damping": 0.3,
+    "engine_off": 0.7, "bumps": 0.6, "impacts": 0.6, "rough_ground": 0.3, "engine": 0.12,
+    "invert": False,
+}
+
+# Order of the values in the "cfg" field. Must match OPTIONS in LinuxFFBSettings.lua.
+CFG_FIELDS = ("enabled", "strength", "centering", "centering_still", "damping", "engine_off",
+              "bumps", "impacts", "rough_ground", "engine", "invert")
+
+# Surface: (grip for the centering force, roughness, length of one ripple in metres)
+SURFACES = {
+    "road": (1.0, 0.05, 0.9), "hard": (0.9, 0.35, 0.6), "soft": (0.75, 0.5, 0.8),
+    "field": (0.6, 1.0, 0.7), "mud": (0.5, 0.7, 0.8), "snow": (0.5, 0.35, 0.9), "air": (0.1, 0.0, 1.0),
+}
+
+
+def clamp(x, low, high):
+    return max(low, min(high, x))
+
+
+def log(text):
+    print(time.strftime("%F %T"), text, flush=True)
+
+
+# ---------------------------------------------------------------- finding the game and the wheel
+
+def find_data_file():
+    """Look for the game in all Steam libraries. Returns None if it is not there."""
+    if os.environ.get("LS25_FFB_DATA"):
+        return os.environ["LS25_FFB_DATA"]
+    libraries = []
+    for steam in ("~/.local/share/Steam", "~/.steam/steam", "~/.var/app/com.valvesoftware.Steam/.local/share/Steam"):
+        steam = os.path.expanduser(steam)
+        libraries.append(steam)
+        try:
+            with open(os.path.join(steam, "steamapps/libraryfolders.vdf"), encoding="utf-8") as f:
+                libraries += re.findall(r'"path"\s+"([^"]+)"', f.read())
+        except OSError:
+            pass
+    found = []
+    for library in dict.fromkeys(libraries):
+        path = os.path.join(library, "steamapps/compatdata", APPID, DATA_FILE)
+        if os.path.isdir(os.path.dirname(os.path.dirname(path))):
+            found.append(path)
+    # With several prefixes, take the one that was used last
+    return max(found, key=lambda p: os.path.getmtime(p) if os.path.exists(p) else 0, default=None)
+
+
+def find_wheel():
+    """First device that supports spring and constant force. Gamepads do not."""
+    if os.environ.get("LS25_FFB_WHEEL"):
+        return next(iter(glob.glob(os.environ["LS25_FFB_WHEEL"])), None)
+    import evdev
+    from evdev import ecodes as e
+    for path in sorted(evdev.list_devices()):
+        try:
+            device = evdev.InputDevice(path)
+        except OSError:
+            continue
+        supported = device.capabilities().get(e.EV_FF, [])
+        device.close()
+        if e.FF_SPRING in supported and e.FF_CONSTANT in supported:
+            return path
+    return None
+
+
+# ---------------------------------------------------------------- reading the data of the mod
+
+def parse_settings(text):
+    """Settings from the in-game menu (percent -> 0..1). None if there are none."""
+    try:
+        percent = dict(zip(CFG_FIELDS, (int(x) for x in text.split(",")), strict=True))
+    except ValueError:
+        return None
+    settings = {name: clamp(percent[name] / 100, 0.0, 1.0) for name in CFG_FIELDS[1:-1]}
+    settings["invert"] = percent["invert"] == 1
+    if not percent["enabled"]:
+        settings["strength"] = 0.0
+    return settings
+
+
+def parse_line(raw):
+    """Decode one line, e.g. seq=7|cfg=1,35,...|active=1|speed=12.3|wheels=L,1,0.06,road;...|end=7
+
+    Returns None if the line is damaged. The number at the start and the end must be equal,
+    otherwise the game was still writing the line.
+    """
+    try:
+        fields = dict(t.strip().split("=", 1) for t in raw.decode("ascii", "ignore").split("|") if "=" in t)
+        if fields["seq"] != fields["end"]:
+            return None
+        data = {"seq": int(fields["seq"]), "active": fields.get("active") == "1",
+                "auto": fields.get("auto") == "1", "engine": fields.get("engine", "1") == "1",
+                "cfg": parse_settings(fields.get("cfg", "")), "wheels": []}
+        for name in ("speed", "rpm", "load", "vup", "vfwd"):
+            value = float(fields.get(name, 0))
+            data[name] = value if math.isfinite(value) else 0.0
+        for wheel in filter(None, fields.get("wheels", "").split(";")):
+            side, steered, height, surface = wheel.split(",")
+            data["wheels"].append((side, steered == "1", float(height), surface))
+        return data
+    except (KeyError, ValueError, IndexError):
+        return None
+
+
+def read_last_line(fd):
+    """Newest complete line. The mod only appends, so it is at the end of the file."""
+    size = os.fstat(fd).st_size
+    parts = os.pread(fd, 4096, max(0, size - 4096)).split(b"\n")
+    return parse_line(parts[-2]) if len(parts) > 1 else None
+
+
+# ---------------------------------------------------------------- vehicle data -> forces
+
+class ForceModel:
+    """Turns vehicle data into forces from 0 to 1 (constant force: -1 to 1).
+
+    Every force is multiplied by the overall strength.
+    """
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.last = None        # previous data
+        self.last_t = 0.0
+        self.bump = 0.0         # current jerk from uneven ground, -1..1
+        self.impact = 0.0       # current jolt from a collision, -1..1
+        self.ramp = 0.0         # fade-in, 0..1
+
+    def _update_jerks(self, data, dt):
+        last = self.last
+        # Bumps: difference between the suspension speed of the left and right steered wheels
+        if len(last["wheels"]) == len(data["wheels"]):
+            speeds = {"L": [], "R": []}
+            for before, now in zip(last["wheels"], data["wheels"]):
+                if now[1] and now[0] in speeds:
+                    speeds[now[0]].append((now[2] - before[2]) / dt)
+            if speeds["L"] and speeds["R"]:
+                diff = sum(speeds["L"]) / len(speeds["L"]) - sum(speeds["R"]) / len(speeds["R"])
+                keep = math.exp(-dt / 0.06)     # smoothing over about 60 ms
+                self.bump = self.bump * keep + math.tanh(diff * 1.5) * (1 - keep)
+        # Impacts: sudden change of the forward or vertical speed (m/s2, normal driving stays below)
+        forward = abs(data["vfwd"] - last["vfwd"]) / dt
+        vertical = abs(data["vup"] - last["vup"]) / dt
+        hit = max(0.0, forward - 12) / 40 + max(0.0, vertical - 15) / 60
+        if hit > 0.05:
+            direction = 1 if self.bump >= 0 else -1
+            self.impact = direction * max(abs(self.impact), min(1.0, hit))
+        self.impact *= math.exp(-dt / 0.08)     # fades within about 80 ms
+        self.ramp = min(1.0, self.ramp + dt / RAMP_S)
+
+    def compute(self, data, t, cfg):
+        dt = t - self.last_t if self.last else 0.0
+        if self.last and 0.002 < dt < 0.3:
+            self._update_jerks(data, dt)
+        self.last, self.last_t = data, t
+
+        speed = abs(data["speed"]) / 3.6        # m/s
+        steered = [w for w in data["wheels"] if w[1]] or data["wheels"]
+        ground = [SURFACES.get(w[3], SURFACES["hard"]) for w in steered] or [SURFACES["hard"]]
+        grip, roughness, ripple = (sum(g[i] for g in ground) / len(ground) for i in range(3))
+
+        strength = clamp(cfg["strength"], 0, 1) * self.ramp
+        fast = 1 - math.exp(-speed / 6)         # 0 at standstill, close to 1 from about 60 km/h
+
+        spring = cfg["centering_still"] + (cfg["centering"] - cfg["centering_still"]) * fast * grip
+        no_assist = not data["engine"] and speed < 0.5
+        damper = cfg["engine_off"] if no_assist else cfg["damping"] * (1 - 0.3 * fast)
+        constant = self.bump * cfg["bumps"] + self.impact * cfg["impacts"]
+        if cfg["invert"]:
+            constant = -constant
+        if data["auto"]:                        # AI worker or GPS is steering: do not fight it
+            spring = constant = 0.0
+        texture = cfg["rough_ground"] * roughness * clamp(speed / 6, 0, 1) * 0.5
+        engine = 0.0
+        if data["engine"]:
+            engine = cfg["engine"] * (0.4 + 0.6 * clamp(data["load"], 0, 1)) * (1 - 0.7 * fast)
+
+        return {
+            "spring": clamp(spring, 0, 1) * strength,
+            "damper": clamp(damper, 0, 1) * strength,
+            "constant": clamp(constant, -1, 1) * strength,
+            "texture": clamp(texture, 0, 1) * strength,
+            "texture_hz": clamp(speed / ripple, 3, 28),
+            "engine": clamp(engine, 0, 1) * strength,
+            "engine_hz": clamp(data["rpm"] / 60 * 1.5, 12, 45),
+        }
+
+
+# ---------------------------------------------------------------- forces -> wheel
+
+class Wheel:
+    """Up to five effects on the wheel. They are sent again only after a noticeable change."""
+
+    LEFT_RIGHT = 0x4000     # direction of the constant force and the vibrations
+
+    def __init__(self, path):
+        import evdev
+        from evdev import ecodes, ff
+        self.e, self.ff = ecodes, ff
+        self.device = evdev.InputDevice(path)
+        if ecodes.EV_FF not in self.device.capabilities():
+            raise OSError("no force feedback")
+        self.supported = set(self.device.capabilities()[ecodes.EV_FF])
+        if ecodes.FF_GAIN in self.supported:
+            self.device.write(ecodes.EV_FF, ecodes.FF_GAIN, 0xFFFF)     # we scale the forces ourselves
+        self.ids, self.sent, self.sent_t = {}, {}, {}
+
+    def _upload(self, name, kind, content, direction=0):
+        """Create or update an effect. New effects are started and run until they are erased."""
+        ff = self.ff
+        effect = ff.Effect(kind, self.ids.get(name, -1), direction, ff.Trigger(0, 0), ff.Replay(0, 0),
+                           ff.EffectType(**content))
+        number = self.device.upload_effect(effect)
+        if name not in self.ids:
+            self.ids[name] = number
+            self.device.write(self.e.EV_FF, number, 1)
+
+    def _changed(self, name, values, interval, t):
+        """True if the effect has to be sent: noticeable change, at most once per interval."""
+        old = self.sent.get(name)
+        if old is None:
+            send = abs(values[0]) > 0.002
+        else:
+            went_off = abs(values[0]) < 0.002 <= abs(old[0])
+            differs = any(abs(a - b) > max(0.006, 0.03 * abs(b)) for a, b in zip(values, old))
+            send = went_off or (differs and t - self.sent_t[name] >= interval)
+        if send:
+            self.sent[name], self.sent_t[name] = values, t
+        return send
+
+    def apply(self, forces, t):
+        e, ff = self.e, self.ff
+        for name, kind in (("spring", e.FF_SPRING), ("damper", e.FF_DAMPER)):
+            force = forces[name]
+            if kind in self.supported and self._changed(name, (force,), 0.05, t):
+                # The spring rises steeply near the centre, the saturation limits its force
+                slope = min(1.0, force * (2.0 if name == "spring" else 1.0))
+                axis = ff.Condition(int(force * 0xFFFF), int(force * 0xFFFF),
+                                    int(slope * 0x7FFF), int(slope * 0x7FFF), 0, 0)
+                self._upload(name, kind, {"ff_condition_effect": (ff.Condition * 2)(axis, ff.Condition())})
+        if self._changed("constant", (forces["constant"],), 0.012, t):
+            level = ff.Constant(int(forces["constant"] * 0x7FFF), ff.Envelope())
+            self._upload("constant", e.FF_CONSTANT, {"ff_constant_effect": level}, self.LEFT_RIGHT)
+        if {e.FF_PERIODIC, e.FF_SINE} <= self.supported:
+            for name in ("texture", "engine"):
+                force, hz = forces[name], forces[name + "_hz"]
+                if self._changed(name, (force, hz / 40), 0.1, t):
+                    wave = ff.Periodic(e.FF_SINE, int(1000 / hz), int(force * 0x7FFF), 0, 0, ff.Envelope(), 0, None)
+                    self._upload(name, e.FF_PERIODIC, {"ff_periodic_effect": wave}, self.LEFT_RIGHT)
+
+    def off(self):
+        """Stop and remove all forces."""
+        for number in self.ids.values():
+            try:
+                self.device.write(self.e.EV_FF, number, 0)
+                self.device.erase_effect(number)
+            except OSError:
+                pass
+        self.ids, self.sent, self.sent_t = {}, {}, {}
+
+    def close(self):
+        self.off()
+        try:
+            self.device.close()
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------- install and uninstall
+
+MOD = "FS25_LinuxFFB.zip"
+PROGRAM = "~/.local/bin/ls25-ffb"
+SERVICE = "~/.config/systemd/user/ls25-ffb.service"
+SERVICE_TEXT = """[Unit]
+Description=Force feedback for Farming Simulator 25
+
+[Service]
+ExecStart=%h/.local/bin/ls25-ffb
+Restart=on-failure
+RestartSec=5
+{environment}
+[Install]
+WantedBy=default.target
+"""
+
+
+def systemctl(*args):
+    """Run systemctl for the current user. False if it fails or is not available."""
+    try:
+        return subprocess.run(["systemctl", "--user", *args], capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
+def game_is_running():
+    for path in glob.glob("/proc/[0-9]*/comm"):
+        try:
+            with open(path, encoding="utf-8", errors="ignore") as f:
+                if f.read().startswith("FarmingSimul"):
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def install():
+    """Copy mod and program and start the program automatically after login."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    program, service = os.path.expanduser(PROGRAM), os.path.expanduser(SERVICE)
+
+    # Check everything first, so that nothing is left half done
+    try:
+        import evdev  # noqa: F401
+    except ImportError:
+        print("python-evdev is missing. Please install it and try again:\n"
+              "  Arch, EndeavourOS, Manjaro:  sudo pacman -S python-evdev\n"
+              "  Debian, Ubuntu, Mint:        sudo apt install python3-evdev\n"
+              "  Fedora:                      sudo dnf install python3-evdev")
+        return 1
+    if not os.path.exists(os.path.join(here, MOD)):
+        print(f"{MOD} not found. It must be in the same folder as this program: {here}")
+        return 1
+    data = find_data_file()
+    if data is None:
+        print("Farming Simulator 25 not found. Please start the game once with Proton and try again.")
+        return 1
+    if game_is_running():
+        print("Please close the game first and try again.")
+        return 1
+
+    game_folder = os.path.dirname(os.path.dirname(data))
+    mods = os.path.join(game_folder, "mods")
+    os.makedirs(mods, exist_ok=True)
+    shutil.copyfile(os.path.join(here, MOD), os.path.join(mods, MOD))
+    print(f"[ok] mod:       {os.path.join(mods, MOD)}")
+    try:
+        with open(os.path.join(game_folder, "gameSettings.xml"), encoding="utf-8", errors="ignore") as f:
+            if re.search(r'<modsDirectoryOverride active="true"', f.read()):
+                print("[!!] You use a different mods folder in the game. Please copy the mod there yourself.")
+    except OSError:
+        pass
+
+    os.makedirs(os.path.dirname(program), exist_ok=True)
+    if os.path.realpath(__file__) != os.path.realpath(program):
+        shutil.copyfile(os.path.abspath(__file__), program)
+    os.chmod(program, 0o755)
+    print(f"[ok] program:   {program}")
+
+    os.makedirs(os.path.dirname(service), exist_ok=True)
+    names = [n for n in ("LS25_FFB_DATA", "LS25_FFB_WHEEL") if os.environ.get(n)]
+    with open(service, "w", encoding="utf-8") as f:
+        f.write(SERVICE_TEXT.format(environment="".join(f'Environment="{n}={os.environ[n]}"\n' for n in names)))
+    if systemctl("daemon-reload") and systemctl("enable", "ls25-ffb") and systemctl("restart", "ls25-ffb"):
+        print("[ok] autostart: runs in the background from now on")
+    else:
+        print("[!!] Automatic start is not possible on this system. Use this Steam launch option instead:\n"
+              f"     {program} -- %command%")
+
+    wheel = find_wheel()
+    if wheel:
+        import evdev
+        print(f"[ok] wheel:     {evdev.InputDevice(wheel).name}")
+    else:
+        print("[!!] wheel:     none with force feedback found. Is it switched on and connected?")
+    print("\nDone. Start the game and activate the mod \"Linux Force Feedback\" in your savegame.")
+    return 0
+
+
+def uninstall():
+    if game_is_running():
+        print("Please close the game first and try again.")
+        return 1
+    systemctl("disable", "--now", "ls25-ffb")
+    files = [os.path.expanduser(SERVICE), os.path.expanduser(PROGRAM)]
+    data = find_data_file()
+    if data is not None:
+        settings = os.path.splitext(data)[0] + ".xml"
+        files += [os.path.join(os.path.dirname(os.path.dirname(data)), "mods", MOD), data, settings]
+    for path in files:
+        if os.path.lexists(path):
+            os.remove(path)
+            print(f"removed: {path}")
+    systemctl("daemon-reload")
+    print("Done. If you have set a Steam launch option with ls25-ffb, please remove it as well.")
+    return 0
+
+
+def only_instance():
+    """Lock file, so that two programs never move the wheel at once. None if one is running."""
+    folder = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+    lock = open(os.path.join(folder, f"ls25-ffb-{os.getuid()}.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return lock
+    except OSError:
+        lock.close()
+        return None
+
+
+# ---------------------------------------------------------------- main program
+
+def run(running, game, test):
+    """Main loop: read data, compute forces, send them. Ends with the game or on a signal."""
+    path = fd = wheel = settings = seq = None
+    model = ForceModel()
+    active = False
+    last_data = next_check = next_wheel = next_print = 0.0
+    warned = set()
+    log("started, waiting for the game")
+    try:
+        while running[0] and (game is None or game.poll() is None):
+            t = time.monotonic()
+
+            if t >= next_check:
+                next_check = t + 0.5
+                if path is None:
+                    path = find_data_file()
+                    if path is not None:
+                        log(f"data: {path}")
+                    else:
+                        next_check = t + 5
+                        if "game" not in warned:
+                            warned.add("game")
+                            log("game not found, please set LS25_FFB_DATA")
+                try:
+                    # Open the file, or open it again if the game has replaced it
+                    if path is not None and (fd is None or os.fstat(fd).st_ino != os.stat(path).st_ino):
+                        if fd is not None:
+                            os.close(fd)
+                            fd = None
+                        fd = os.open(path, os.O_RDONLY)
+                        # The content may be from the last session: wait for a new number
+                        old = read_last_line(fd)
+                        seq = old["seq"] if old else None
+                except OSError:
+                    if fd is not None:
+                        os.close(fd)
+                        fd = None
+
+            data = read_last_line(fd) if fd is not None else None
+            fresh = data is not None and data["seq"] != seq
+            if fresh:
+                seq, last_data = data["seq"], t
+                if data["cfg"] is not None and data["cfg"] != settings:
+                    settings = data["cfg"]
+                    log("settings taken from the game")
+
+            if fresh and data["active"]:
+                if not active:
+                    active = True
+                    model.reset()
+                    log("vehicle active, forces on")
+                forces = model.compute(data, t, settings or DEFAULTS)
+                if test:
+                    if t >= next_print:
+                        next_print = t + 0.25
+                        ground = ",".join(w[3] for w in data["wheels"] if w[1])
+                        print(f"{data['speed']:5.1f} km/h {ground:24} "
+                              + " ".join(f"{name}={value:5.2f}" for name, value in forces.items()), flush=True)
+                else:
+                    try:
+                        if wheel is None and t >= next_wheel:
+                            next_wheel = t + 2
+                            device = find_wheel()
+                            if device:
+                                wheel = Wheel(device)
+                                log(f"wheel: {wheel.device.name}")
+                            elif "wheel" not in warned:
+                                warned.add("wheel")
+                                log("no force feedback wheel found")
+                        if wheel is not None:
+                            wheel.apply(forces, t)
+                    except OSError as error:    # e.g. unplugged: try again later
+                        log(f"wheel not ready: {error}")
+                        if wheel is not None:
+                            wheel.close()
+                            wheel = None
+            elif active and ((fresh and not data["active"]) or t - last_data > STALE_S):
+                active = False
+                if wheel is not None:
+                    wheel.off()
+                log("forces off" + ("" if fresh else " (no new data)"))
+            # Relaxed while no game is running: the program may be active all day
+            time.sleep(TICK_S if active else 0.05 if t - last_data < 10 else 0.5)
+    finally:
+        if wheel is not None:
+            wheel.close()
+        log("stopped, forces off")
+
+
+def main():
+    args, command = sys.argv[1:], []
+    if "--" in args:
+        split = args.index("--")
+        args, command = args[:split], args[split + 1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__)
+        return 0
+    if "--install" in args:
+        return install()
+    if "--uninstall" in args:
+        return uninstall()
+
+    game = subprocess.Popen(command) if command else None
+    running = [True]
+
+    def stop(*_):
+        running[0] = False
+        if game is not None and game.poll() is None:
+            game.terminate()
+    for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(number, stop)
+
+    test = "--test" in args
+    try:
+        lock = None if test else only_instance()
+        if test or lock:
+            run(running, game, test)
+        else:
+            log("ls25-ffb is already running")
+            if game is None:
+                return 0
+    except Exception as error:      # the game must keep running, whatever goes wrong here
+        log(f"error: {error!r}")
+        if game is None:
+            return 1
+    if game is None:
+        return 0
+    code = game.wait()
+    return code if code >= 0 else 128 - code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

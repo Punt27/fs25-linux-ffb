@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Attivo"/>
+        <text name="linuxFFB_off" text="Disattivo"/>
+        <text name="linuxFFB_default" text="Predefinito: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Attiva o disattiva tutte le forze sul volante."/>
+        <text name="linuxFFB_strength" text="Forza complessiva"/>
+        <text name="linuxFFB_strength_info" text="Agisce su tutto: tutte le forze qui sotto vengono moltiplicate per questo valore. Esempio: 60 % di centratura con 35 % di forza complessiva dà il 21 % di forza al volante."/>
+        <text name="linuxFFB_centering" text="Centratura in marcia"/>
+        <text name="linuxFFB_centering_info" text="Quanto il volante tira verso il centro durante la guida. Aumenta con la velocità, più debole su campi e neve."/>
+        <text name="linuxFFB_centering_still" text="Centratura da fermo"/>
+        <text name="linuxFFB_centering_still_info" text="Quanto il volante tira verso il centro a veicolo fermo."/>
+        <text name="linuxFFB_damping" text="Pesantezza dello sterzo"/>
+        <text name="linuxFFB_damping_info" text="Resistenza durante la sterzata. Più alto è più pesante e stabile, più basso è più leggero."/>
+        <text name="linuxFFB_engine_off" text="Pesantezza a motore spento"/>
+        <text name="linuxFFB_engine_off_info" text="Quanto è pesante lo sterzo senza servosterzo, a veicolo fermo e motore spento."/>
+        <text name="linuxFFB_bumps" text="Dossi"/>
+        <text name="linuxFFB_bumps_info" text="Strattoni a sinistra o a destra quando le ruote passano su terreno irregolare."/>
+        <text name="linuxFFB_impacts" text="Urti"/>
+        <text name="linuxFFB_impacts_info" text="Breve colpo in caso di collisioni e atterraggi duri."/>
+        <text name="linuxFFB_rough_ground" text="Terreno ruvido"/>
+        <text name="linuxFFB_rough_ground_info" text="Vibrazione fine del suolo. Quasi nulla su strada, più forte sui campi."/>
+        <text name="linuxFFB_engine" text="Vibrazione del motore"/>
+        <text name="linuxFFB_engine_info" text="Vibrazione del motore acceso. Aumenta con il carico, diminuisce con la velocità."/>
+        <text name="linuxFFB_invert" text="Inverti dossi"/>
+        <text name="linuxFFB_invert_info" text="Attivare se i dossi tirano il volante nella direzione sbagliata."/>
+    </texts>
+</l10n>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Зворотний зв'язок керма (Linux)"/>
+        <text name="linuxFFB_on" text="Увімк."/>
+        <text name="linuxFFB_off" text="Вимк."/>
+        <text name="linuxFFB_default" text="Типово: %s"/>
+        <text name="linuxFFB_enabled" text="Зворотний зв'язок"/>
+        <text name="linuxFFB_enabled_info" text="Вмикає або вимикає всі зусилля на кермі."/>
+        <text name="linuxFFB_strength" text="Загальна сила"/>
+        <text name="linuxFFB_strength_info" text="Діє на все: усі зусилля нижче множаться на це значення. Приклад: повернення 60 % за загальної сили 35 % дає 21 % зусилля на кермі."/>
+        <text name="linuxFFB_centering" text="Повернення до центру в русі"/>
+        <text name="linuxFFB_centering_info" text="Наскільки сильно кермо тягне до центру під час їзди. Зростає зі швидкістю, слабше на полі та снігу."/>
+        <text name="linuxFFB_centering_still" text="Повернення до центру на місці"/>
+        <text name="linuxFFB_centering_still_info" text="Наскільки сильно кермо тягне до центру, коли машина стоїть."/>
+        <text name="linuxFFB_damping" text="Важкість керма"/>
+        <text name="linuxFFB_damping_info" text="Опір під час обертання. Більше: важче і спокійніше, менше: легше."/>
+        <text name="linuxFFB_engine_off" text="Важкість із вимкненим двигуном"/>
+        <text name="linuxFFB_engine_off_info" text="Наскільки важке кермо без підсилювача, коли машина стоїть із вимкненим двигуном."/>
+        <text name="linuxFFB_bumps" text="Нерівності"/>
+        <text name="linuxFFB_bumps_info" text="Ривки вліво або вправо, коли колеса їдуть нерівною землею."/>
+        <text name="linuxFFB_impacts" text="Удари"/>
+        <text name="linuxFFB_impacts_info" text="Короткий поштовх під час зіткнення та жорсткого приземлення."/>
+        <text name="linuxFFB_rough_ground" text="Груба поверхня"/>
+        <text name="linuxFFB_rough_ground_info" text="Дрібне тремтіння від поверхні. На дорозі майже немає, на полі найсильніше."/>
+        <text name="linuxFFB_engine" text="Вібрація двигуна"/>
+        <text name="linuxFFB_engine_info" text="Вібрація увімкненого двигуна. Зростає з навантаженням, слабшає зі швидкістю."/>
+        <text name="linuxFFB_invert" text="Інвертувати нерівності"/>
+        <text name="linuxFFB_invert_info" text="Увімкніть, якщо нерівності тягнуть кермо не в той бік."/>
+    </texts>
+</l10n>

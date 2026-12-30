@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="On"/>
+        <text name="linuxFFB_off" text="Off"/>
+        <text name="linuxFFB_default" text="Default: %s"/>
+        <text name="linuxFFB_enabled" text="Force feedback"/>
+        <text name="linuxFFB_enabled_info" text="Turns all forces on the steering wheel on or off."/>
+        <text name="linuxFFB_strength" text="Overall strength"/>
+        <text name="linuxFFB_strength_info" text="Affects everything: all forces below are multiplied by it. Example: 60 % centering at 35 % overall strength gives 21 % wheel force."/>
+        <text name="linuxFFB_centering" text="Centering while driving"/>
+        <text name="linuxFFB_centering_info" text="How strongly the wheel pulls to the centre while driving. Grows with speed, weaker on fields and snow."/>
+        <text name="linuxFFB_centering_still" text="Centering at standstill"/>
+        <text name="linuxFFB_centering_still_info" text="How strongly the wheel pulls to the centre while the vehicle is standing."/>
+        <text name="linuxFFB_damping" text="Steering weight"/>
+        <text name="linuxFFB_damping_info" text="Resistance while turning the wheel. Higher feels heavier and calmer, lower feels lighter."/>
+        <text name="linuxFFB_engine_off" text="Weight with engine off"/>
+        <text name="linuxFFB_engine_off_info" text="How heavy the steering is without power assist, when the vehicle is standing with the engine off."/>
+        <text name="linuxFFB_bumps" text="Bumps"/>
+        <text name="linuxFFB_bumps_info" text="Jerks to the left or right when the left and right wheels move over uneven ground."/>
+        <text name="linuxFFB_impacts" text="Impacts"/>
+        <text name="linuxFFB_impacts_info" text="Short jolt on collisions and hard landings."/>
+        <text name="linuxFFB_rough_ground" text="Rough ground"/>
+        <text name="linuxFFB_rough_ground_info" text="Fine shaking from the surface. Almost none on roads, strongest on fields."/>
+        <text name="linuxFFB_engine" text="Engine vibration"/>
+        <text name="linuxFFB_engine_info" text="Vibration of the running engine. Grows with engine load, fades with speed."/>
+        <text name="linuxFFB_invert" text="Invert bumps"/>
+        <text name="linuxFFB_invert_info" text="Turn on if bumps pull the wheel in the wrong direction."/>
+    </texts>
+</l10n>

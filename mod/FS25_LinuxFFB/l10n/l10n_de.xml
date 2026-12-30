@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="An"/>
+        <text name="linuxFFB_off" text="Aus"/>
+        <text name="linuxFFB_default" text="Standard: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Schaltet alle Kräfte am Lenkrad an oder aus."/>
+        <text name="linuxFFB_strength" text="Gesamtstärke"/>
+        <text name="linuxFFB_strength_info" text="Wirkt auf alles: Alle Kräfte darunter werden damit multipliziert. Beispiel: 60 % Zug zur Mitte bei 35 % Gesamtstärke ergeben 21 % Lenkradkraft."/>
+        <text name="linuxFFB_centering" text="Zug zur Mitte bei Fahrt"/>
+        <text name="linuxFFB_centering_info" text="Wie stark das Lenkrad beim Fahren zur Mitte zieht. Nimmt mit dem Tempo zu, auf Acker und Schnee schwächer."/>
+        <text name="linuxFFB_centering_still" text="Zug zur Mitte im Stand"/>
+        <text name="linuxFFB_centering_still_info" text="Wie stark das Lenkrad zur Mitte zieht, wenn das Fahrzeug steht."/>
+        <text name="linuxFFB_damping" text="Schwere der Lenkung"/>
+        <text name="linuxFFB_damping_info" text="Widerstand beim Drehen. Höher fühlt sich schwerer und ruhiger an, niedriger leichter."/>
+        <text name="linuxFFB_engine_off" text="Schwere bei Motor aus"/>
+        <text name="linuxFFB_engine_off_info" text="Wie schwer die Lenkung ohne Servo geht, wenn das Fahrzeug mit ausgeschaltetem Motor steht."/>
+        <text name="linuxFFB_bumps" text="Bodenwellen"/>
+        <text name="linuxFFB_bumps_info" text="Rucke nach links oder rechts, wenn die Räder links und rechts verschieden einfedern."/>
+        <text name="linuxFFB_impacts" text="Stöße"/>
+        <text name="linuxFFB_impacts_info" text="Kurzer Schlag bei Aufprall und harter Landung."/>
+        <text name="linuxFFB_rough_ground" text="Rauer Untergrund"/>
+        <text name="linuxFFB_rough_ground_info" text="Feines Rütteln vom Boden. Auf der Straße fast nichts, auf dem Acker am stärksten."/>
+        <text name="linuxFFB_engine" text="Motorvibration"/>
+        <text name="linuxFFB_engine_info" text="Vibration vom laufenden Motor. Nimmt mit der Motorlast zu und mit dem Tempo ab."/>
+        <text name="linuxFFB_invert" text="Bodenwellen umkehren"/>
+        <text name="linuxFFB_invert_info" text="Einschalten, falls Bodenwellen das Lenkrad in die falsche Richtung ziehen."/>
+    </texts>
+</l10n>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="フォースフィードバック (Linux)"/>
+        <text name="linuxFFB_on" text="オン"/>
+        <text name="linuxFFB_off" text="オフ"/>
+        <text name="linuxFFB_default" text="初期値：%s"/>
+        <text name="linuxFFB_enabled" text="フォースフィードバック"/>
+        <text name="linuxFFB_enabled_info" text="ハンドルにかかるすべての力をオンまたはオフにします。"/>
+        <text name="linuxFFB_strength" text="全体の強さ"/>
+        <text name="linuxFFB_strength_info" text="すべてに影響します。下のすべての力にこの値が掛けられます。例：センタリング 60 %、全体 35 % のとき、ハンドルの力は 21 % です。"/>
+        <text name="linuxFFB_centering" text="走行中のセンタリング"/>
+        <text name="linuxFFB_centering_info" text="走行中にハンドルが中央へ戻る強さ。速度とともに強くなり、畑や雪の上では弱くなります。"/>
+        <text name="linuxFFB_centering_still" text="停車中のセンタリング"/>
+        <text name="linuxFFB_centering_still_info" text="停車中にハンドルが中央へ戻る強さ。"/>
+        <text name="linuxFFB_damping" text="ハンドルの重さ"/>
+        <text name="linuxFFB_damping_info" text="回すときの抵抗。高いほど重く安定し、低いほど軽くなります。"/>
+        <text name="linuxFFB_engine_off" text="エンジン停止時の重さ"/>
+        <text name="linuxFFB_engine_off_info" text="エンジンを切って停車しているときの、アシストなしのハンドルの重さ。"/>
+        <text name="linuxFFB_bumps" text="段差"/>
+        <text name="linuxFFB_bumps_info" text="左右の車輪がでこぼこを通るときの左右への引っ張り。"/>
+        <text name="linuxFFB_impacts" text="衝撃"/>
+        <text name="linuxFFB_impacts_info" text="衝突や激しい着地のときの短い衝撃。"/>
+        <text name="linuxFFB_rough_ground" text="荒れた路面"/>
+        <text name="linuxFFB_rough_ground_info" text="路面からの細かい振動。道路ではほとんどなく、畑で最も強くなります。"/>
+        <text name="linuxFFB_engine" text="エンジンの振動"/>
+        <text name="linuxFFB_engine_info" text="作動中のエンジンの振動。負荷で強くなり、速度で弱くなります。"/>
+        <text name="linuxFFB_invert" text="段差の向きを反転"/>
+        <text name="linuxFFB_invert_info" text="段差でハンドルが逆方向に引かれる場合はオンにします。"/>
+    </texts>
+</l10n>

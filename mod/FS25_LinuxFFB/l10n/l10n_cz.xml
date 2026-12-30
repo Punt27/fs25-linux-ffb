@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Zap."/>
+        <text name="linuxFFB_off" text="Vyp."/>
+        <text name="linuxFFB_default" text="Výchozí: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Zapne nebo vypne všechny síly na volantu."/>
+        <text name="linuxFFB_strength" text="Celková síla"/>
+        <text name="linuxFFB_strength_info" text="Působí na vše: všechny síly níže se jí násobí. Příklad: 60 % středění při 35 % celkové síly dává 21 % síly na volantu."/>
+        <text name="linuxFFB_centering" text="Středění za jízdy"/>
+        <text name="linuxFFB_centering_info" text="Jak silně se volant za jízdy vrací do středu. Roste s rychlostí, slabší na poli a sněhu."/>
+        <text name="linuxFFB_centering_still" text="Středění při stání"/>
+        <text name="linuxFFB_centering_still_info" text="Jak silně se volant vrací do středu, když vozidlo stojí."/>
+        <text name="linuxFFB_damping" text="Tuhost řízení"/>
+        <text name="linuxFFB_damping_info" text="Odpor při otáčení. Vyšší je těžší a klidnější, nižší je lehčí."/>
+        <text name="linuxFFB_engine_off" text="Tuhost s vypnutým motorem"/>
+        <text name="linuxFFB_engine_off_info" text="Jak těžké je řízení bez posilovače, když vozidlo stojí s vypnutým motorem."/>
+        <text name="linuxFFB_bumps" text="Nerovnosti"/>
+        <text name="linuxFFB_bumps_info" text="Trhnutí doleva nebo doprava, když kola jedou po nerovném terénu."/>
+        <text name="linuxFFB_impacts" text="Nárazy"/>
+        <text name="linuxFFB_impacts_info" text="Krátký ráz při kolizi a tvrdém dopadu."/>
+        <text name="linuxFFB_rough_ground" text="Drsný povrch"/>
+        <text name="linuxFFB_rough_ground_info" text="Jemné chvění od povrchu. Na silnici téměř žádné, na poli nejsilnější."/>
+        <text name="linuxFFB_engine" text="Vibrace motoru"/>
+        <text name="linuxFFB_engine_info" text="Vibrace běžícího motoru. Rostou se zatížením, s rychlostí slábnou."/>
+        <text name="linuxFFB_invert" text="Obrátit nerovnosti"/>
+        <text name="linuxFFB_invert_info" text="Zapněte, pokud nerovnosti táhnou volant špatným směrem."/>
+    </texts>
+</l10n>

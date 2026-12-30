@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Wł."/>
+        <text name="linuxFFB_off" text="Wył."/>
+        <text name="linuxFFB_default" text="Domyślnie: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Włącza lub wyłącza wszystkie siły na kierownicy."/>
+        <text name="linuxFFB_strength" text="Siła ogólna"/>
+        <text name="linuxFFB_strength_info" text="Działa na wszystko: wszystkie siły poniżej są przez nią mnożone. Przykład: 60 % centrowania przy 35 % siły ogólnej daje 21 % siły na kierownicy."/>
+        <text name="linuxFFB_centering" text="Centrowanie podczas jazdy"/>
+        <text name="linuxFFB_centering_info" text="Jak mocno kierownica wraca do środka podczas jazdy. Rośnie z prędkością, słabsze na polu i śniegu."/>
+        <text name="linuxFFB_centering_still" text="Centrowanie na postoju"/>
+        <text name="linuxFFB_centering_still_info" text="Jak mocno kierownica wraca do środka, gdy pojazd stoi."/>
+        <text name="linuxFFB_damping" text="Ciężar kierownicy"/>
+        <text name="linuxFFB_damping_info" text="Opór przy skręcaniu. Wyżej: ciężej i spokojniej, niżej: lżej."/>
+        <text name="linuxFFB_engine_off" text="Ciężar przy wyłączonym silniku"/>
+        <text name="linuxFFB_engine_off_info" text="Jak ciężko chodzi kierownica bez wspomagania, gdy pojazd stoi z wyłączonym silnikiem."/>
+        <text name="linuxFFB_bumps" text="Nierówności"/>
+        <text name="linuxFFB_bumps_info" text="Szarpnięcia w lewo lub w prawo, gdy koła jadą po nierównym terenie."/>
+        <text name="linuxFFB_impacts" text="Uderzenia"/>
+        <text name="linuxFFB_impacts_info" text="Krótkie szarpnięcie przy zderzeniu i twardym lądowaniu."/>
+        <text name="linuxFFB_rough_ground" text="Szorstkie podłoże"/>
+        <text name="linuxFFB_rough_ground_info" text="Drobne drgania od podłoża. Na drodze prawie żadne, na polu najsilniejsze."/>
+        <text name="linuxFFB_engine" text="Wibracje silnika"/>
+        <text name="linuxFFB_engine_info" text="Wibracje pracującego silnika. Rosną z obciążeniem, maleją z prędkością."/>
+        <text name="linuxFFB_invert" text="Odwróć nierówności"/>
+        <text name="linuxFFB_invert_info" text="Włącz, jeśli nierówności ciągną kierownicę w złą stronę."/>
+    </texts>
+</l10n>

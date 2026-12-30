@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Retour de force (Linux)"/>
+        <text name="linuxFFB_on" text="Activé"/>
+        <text name="linuxFFB_off" text="Désactivé"/>
+        <text name="linuxFFB_default" text="Par défaut : %s"/>
+        <text name="linuxFFB_enabled" text="Retour de force"/>
+        <text name="linuxFFB_enabled_info" text="Active ou désactive toutes les forces du volant."/>
+        <text name="linuxFFB_strength" text="Force globale"/>
+        <text name="linuxFFB_strength_info" text="Agit sur tout : toutes les forces ci-dessous sont multipliées par cette valeur. Exemple : 60 % de recentrage à 35 % de force globale donnent 21 % de force au volant."/>
+        <text name="linuxFFB_centering" text="Recentrage en roulant"/>
+        <text name="linuxFFB_centering_info" text="Force avec laquelle le volant revient au centre en roulant. Augmente avec la vitesse, plus faible dans les champs et la neige."/>
+        <text name="linuxFFB_centering_still" text="Recentrage à l'arrêt"/>
+        <text name="linuxFFB_centering_still_info" text="Force avec laquelle le volant revient au centre à l'arrêt."/>
+        <text name="linuxFFB_damping" text="Lourdeur de la direction"/>
+        <text name="linuxFFB_damping_info" text="Résistance en tournant le volant. Plus haut : plus lourd et plus stable, plus bas : plus léger."/>
+        <text name="linuxFFB_engine_off" text="Lourdeur moteur éteint"/>
+        <text name="linuxFFB_engine_off_info" text="Lourdeur de la direction sans assistance, véhicule à l'arrêt et moteur éteint."/>
+        <text name="linuxFFB_bumps" text="Bosses"/>
+        <text name="linuxFFB_bumps_info" text="Secousses à gauche ou à droite quand les roues passent sur un sol inégal."/>
+        <text name="linuxFFB_impacts" text="Chocs"/>
+        <text name="linuxFFB_impacts_info" text="Secousse brève lors des collisions et des atterrissages durs."/>
+        <text name="linuxFFB_rough_ground" text="Sol rugueux"/>
+        <text name="linuxFFB_rough_ground_info" text="Fines vibrations du sol. Presque rien sur route, plus fort dans les champs."/>
+        <text name="linuxFFB_engine" text="Vibration du moteur"/>
+        <text name="linuxFFB_engine_info" text="Vibration du moteur en marche. Augmente avec la charge, diminue avec la vitesse."/>
+        <text name="linuxFFB_invert" text="Inverser les bosses"/>
+        <text name="linuxFFB_invert_info" text="À activer si les bosses tirent le volant dans le mauvais sens."/>
+    </texts>
+</l10n>

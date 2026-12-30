@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Обратная связь руля (Linux)"/>
+        <text name="linuxFFB_on" text="Вкл."/>
+        <text name="linuxFFB_off" text="Выкл."/>
+        <text name="linuxFFB_default" text="По умолчанию: %s"/>
+        <text name="linuxFFB_enabled" text="Обратная связь"/>
+        <text name="linuxFFB_enabled_info" text="Включает или выключает все усилия на руле."/>
+        <text name="linuxFFB_strength" text="Общая сила"/>
+        <text name="linuxFFB_strength_info" text="Действует на всё: все усилия ниже умножаются на это значение. Пример: возврат 60 % при общей силе 35 % даёт 21 % усилия на руле."/>
+        <text name="linuxFFB_centering" text="Возврат к центру в движении"/>
+        <text name="linuxFFB_centering_info" text="Насколько сильно руль тянет к центру во время езды. Растёт со скоростью, слабее на поле и снегу."/>
+        <text name="linuxFFB_centering_still" text="Возврат к центру на месте"/>
+        <text name="linuxFFB_centering_still_info" text="Насколько сильно руль тянет к центру, когда машина стоит."/>
+        <text name="linuxFFB_damping" text="Тяжесть руля"/>
+        <text name="linuxFFB_damping_info" text="Сопротивление при вращении. Больше: тяжелее и спокойнее, меньше: легче."/>
+        <text name="linuxFFB_engine_off" text="Тяжесть при выключенном двигателе"/>
+        <text name="linuxFFB_engine_off_info" text="Насколько тяжёл руль без усилителя, когда машина стоит с выключенным двигателем."/>
+        <text name="linuxFFB_bumps" text="Неровности"/>
+        <text name="linuxFFB_bumps_info" text="Рывки влево или вправо, когда колёса едут по неровной земле."/>
+        <text name="linuxFFB_impacts" text="Удары"/>
+        <text name="linuxFFB_impacts_info" text="Короткий толчок при столкновении и жёстком приземлении."/>
+        <text name="linuxFFB_rough_ground" text="Грубая поверхность"/>
+        <text name="linuxFFB_rough_ground_info" text="Мелкая дрожь от поверхности. На дороге почти нет, на поле сильнее всего."/>
+        <text name="linuxFFB_engine" text="Вибрация двигателя"/>
+        <text name="linuxFFB_engine_info" text="Вибрация работающего двигателя. Растёт с нагрузкой, слабеет со скоростью."/>
+        <text name="linuxFFB_invert" text="Инвертировать неровности"/>
+        <text name="linuxFFB_invert_info" text="Включите, если неровности тянут руль не в ту сторону."/>
+    </texts>
+</l10n>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="力反馈 (Linux)"/>
+        <text name="linuxFFB_on" text="开"/>
+        <text name="linuxFFB_off" text="关"/>
+        <text name="linuxFFB_default" text="默认：%s"/>
+        <text name="linuxFFB_enabled" text="力反馈"/>
+        <text name="linuxFFB_enabled_info" text="开启或关闭方向盘上的所有力。"/>
+        <text name="linuxFFB_strength" text="总强度"/>
+        <text name="linuxFFB_strength_info" text="影响全部：下面所有的力都会乘以此数值。例如：总强度 35 %、回正力 60 %，方向盘受力为 21 %。"/>
+        <text name="linuxFFB_centering" text="行驶时回正力"/>
+        <text name="linuxFFB_centering_info" text="行驶时方向盘回到中心的力度。随车速增大，在田地和雪地上较弱。"/>
+        <text name="linuxFFB_centering_still" text="静止时回正力"/>
+        <text name="linuxFFB_centering_still_info" text="车辆静止时方向盘回到中心的力度。"/>
+        <text name="linuxFFB_damping" text="转向沉重感"/>
+        <text name="linuxFFB_damping_info" text="转动方向盘时的阻力。数值越高越沉越稳，越低越轻。"/>
+        <text name="linuxFFB_engine_off" text="熄火时沉重感"/>
+        <text name="linuxFFB_engine_off_info" text="车辆静止且发动机熄火时，没有助力的转向沉重程度。"/>
+        <text name="linuxFFB_bumps" text="颠簸"/>
+        <text name="linuxFFB_bumps_info" text="左右车轮经过不平地面时向左或向右的拉扯。"/>
+        <text name="linuxFFB_impacts" text="撞击"/>
+        <text name="linuxFFB_impacts_info" text="碰撞和重重落地时的短促冲击。"/>
+        <text name="linuxFFB_rough_ground" text="粗糙地面"/>
+        <text name="linuxFFB_rough_ground_info" text="来自地面的细微抖动。公路上几乎没有，田地里最强。"/>
+        <text name="linuxFFB_engine" text="发动机振动"/>
+        <text name="linuxFFB_engine_info" text="发动机运转时的振动。随负荷增大，随车速减弱。"/>
+        <text name="linuxFFB_invert" text="反转颠簸方向"/>
+        <text name="linuxFFB_invert_info" text="如果颠簸把方向盘拉向错误的方向，请开启。"/>
+    </texts>
+</l10n>

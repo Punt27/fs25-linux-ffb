@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Açık"/>
+        <text name="linuxFFB_off" text="Kapalı"/>
+        <text name="linuxFFB_default" text="Varsayılan: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Direksiyondaki tüm kuvvetleri açar veya kapatır."/>
+        <text name="linuxFFB_strength" text="Genel güç"/>
+        <text name="linuxFFB_strength_info" text="Her şeyi etkiler: aşağıdaki tüm kuvvetler bununla çarpılır. Örnek: %35 genel güçte %60 merkezleme, %21 direksiyon kuvveti verir."/>
+        <text name="linuxFFB_centering" text="Sürüşte merkezleme"/>
+        <text name="linuxFFB_centering_info" text="Direksiyonun sürüş sırasında merkeze ne kadar güçlü çektiği. Hızla artar, tarlada ve karda daha zayıftır."/>
+        <text name="linuxFFB_centering_still" text="Dururken merkezleme"/>
+        <text name="linuxFFB_centering_still_info" text="Araç dururken direksiyonun merkeze ne kadar güçlü çektiği."/>
+        <text name="linuxFFB_damping" text="Direksiyon ağırlığı"/>
+        <text name="linuxFFB_damping_info" text="Çevirirken hissedilen direnç. Yüksek değer daha ağır ve sakin, düşük değer daha hafiftir."/>
+        <text name="linuxFFB_engine_off" text="Motor kapalıyken ağırlık"/>
+        <text name="linuxFFB_engine_off_info" text="Araç motoru kapalı dururken, hidrolik destek olmadan direksiyonun ağırlığı."/>
+        <text name="linuxFFB_bumps" text="Tümsekler"/>
+        <text name="linuxFFB_bumps_info" text="Tekerlekler engebeli zeminden geçerken sola veya sağa çekmeler."/>
+        <text name="linuxFFB_impacts" text="Darbeler"/>
+        <text name="linuxFFB_impacts_info" text="Çarpışmalarda ve sert inişlerde kısa sarsıntı."/>
+        <text name="linuxFFB_rough_ground" text="Pürüzlü zemin"/>
+        <text name="linuxFFB_rough_ground_info" text="Zeminden gelen ince titreşim. Yolda neredeyse yok, tarlada en güçlü."/>
+        <text name="linuxFFB_engine" text="Motor titreşimi"/>
+        <text name="linuxFFB_engine_info" text="Çalışan motorun titreşimi. Yükle artar, hızla azalır."/>
+        <text name="linuxFFB_invert" text="Tümsekleri ters çevir"/>
+        <text name="linuxFFB_invert_info" text="Tümsekler direksiyonu yanlış yöne çekiyorsa açın."/>
+    </texts>
+</l10n>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Ligado"/>
+        <text name="linuxFFB_off" text="Desligado"/>
+        <text name="linuxFFB_default" text="Padrão: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Liga ou desliga todas as forças no volante."/>
+        <text name="linuxFFB_strength" text="Força geral"/>
+        <text name="linuxFFB_strength_info" text="Afeta tudo: todas as forças abaixo são multiplicadas por este valor. Exemplo: 60 % de centralização com 35 % de força geral dá 21 % de força no volante."/>
+        <text name="linuxFFB_centering" text="Centralização em movimento"/>
+        <text name="linuxFFB_centering_info" text="Força com que o volante volta ao centro ao dirigir. Aumenta com a velocidade, menor em campos e neve."/>
+        <text name="linuxFFB_centering_still" text="Centralização parado"/>
+        <text name="linuxFFB_centering_still_info" text="Força com que o volante volta ao centro com o veículo parado."/>
+        <text name="linuxFFB_damping" text="Peso da direção"/>
+        <text name="linuxFFB_damping_info" text="Resistência ao girar o volante. Mais alto é mais pesado e estável, mais baixo é mais leve."/>
+        <text name="linuxFFB_engine_off" text="Peso com motor desligado"/>
+        <text name="linuxFFB_engine_off_info" text="Peso da direção sem assistência, com o veículo parado e o motor desligado."/>
+        <text name="linuxFFB_bumps" text="Ondulações"/>
+        <text name="linuxFFB_bumps_info" text="Puxões para a esquerda ou direita quando as rodas passam por terreno irregular."/>
+        <text name="linuxFFB_impacts" text="Impactos"/>
+        <text name="linuxFFB_impacts_info" text="Tranco curto em colisões e pousos duros."/>
+        <text name="linuxFFB_rough_ground" text="Terreno áspero"/>
+        <text name="linuxFFB_rough_ground_info" text="Vibração fina do solo. Quase nada na estrada, mais forte nos campos."/>
+        <text name="linuxFFB_engine" text="Vibração do motor"/>
+        <text name="linuxFFB_engine_info" text="Vibração do motor ligado. Aumenta com a carga, diminui com a velocidade."/>
+        <text name="linuxFFB_invert" text="Inverter ondulações"/>
+        <text name="linuxFFB_invert_info" text="Ligue se as ondulações puxarem o volante na direção errada."/>
+    </texts>
+</l10n>

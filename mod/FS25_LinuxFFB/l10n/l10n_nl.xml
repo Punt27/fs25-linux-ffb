@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="linuxFFB_title" text="Force Feedback (Linux)"/>
+        <text name="linuxFFB_on" text="Aan"/>
+        <text name="linuxFFB_off" text="Uit"/>
+        <text name="linuxFFB_default" text="Standaard: %s"/>
+        <text name="linuxFFB_enabled" text="Force Feedback"/>
+        <text name="linuxFFB_enabled_info" text="Zet alle krachten op het stuur aan of uit."/>
+        <text name="linuxFFB_strength" text="Totale sterkte"/>
+        <text name="linuxFFB_strength_info" text="Werkt op alles: alle krachten hieronder worden ermee vermenigvuldigd. Voorbeeld: 60 % centrering bij 35 % totale sterkte geeft 21 % stuurkracht."/>
+        <text name="linuxFFB_centering" text="Centrering tijdens rijden"/>
+        <text name="linuxFFB_centering_info" text="Hoe sterk het stuur tijdens het rijden naar het midden trekt. Neemt toe met de snelheid, zwakker op akkers en sneeuw."/>
+        <text name="linuxFFB_centering_still" text="Centrering bij stilstand"/>
+        <text name="linuxFFB_centering_still_info" text="Hoe sterk het stuur naar het midden trekt als het voertuig stilstaat."/>
+        <text name="linuxFFB_damping" text="Zwaarte van het sturen"/>
+        <text name="linuxFFB_damping_info" text="Weerstand bij het draaien. Hoger is zwaarder en rustiger, lager is lichter."/>
+        <text name="linuxFFB_engine_off" text="Zwaarte met motor uit"/>
+        <text name="linuxFFB_engine_off_info" text="Hoe zwaar het sturen zonder bekrachtiging gaat als het voertuig stilstaat met de motor uit."/>
+        <text name="linuxFFB_bumps" text="Hobbels"/>
+        <text name="linuxFFB_bumps_info" text="Rukken naar links of rechts als de wielen over oneffen grond rijden."/>
+        <text name="linuxFFB_impacts" text="Schokken"/>
+        <text name="linuxFFB_impacts_info" text="Korte klap bij botsingen en harde landingen."/>
+        <text name="linuxFFB_rough_ground" text="Ruwe ondergrond"/>
+        <text name="linuxFFB_rough_ground_info" text="Fijn trillen van de ondergrond. Op de weg bijna niets, op de akker het sterkst."/>
+        <text name="linuxFFB_engine" text="Motortrilling"/>
+        <text name="linuxFFB_engine_info" text="Trilling van de draaiende motor. Neemt toe met de belasting en af met de snelheid."/>
+        <text name="linuxFFB_invert" text="Hobbels omkeren"/>
+        <text name="linuxFFB_invert_info" text="Zet aan als hobbels het stuur de verkeerde kant op trekken."/>
+    </texts>
+</l10n>

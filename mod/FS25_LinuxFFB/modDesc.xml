@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="99">
+    <author>Punt27</author>
+    <version>0.5.0.0</version>
+    <title>
+        <en>Linux Force Feedback</en>
+        <de>Linux Force Feedback</de>
+    </title>
+    <description>
+        <en><![CDATA[Real force feedback for steering wheels on Linux: centering, bumps, impacts, rough ground and engine vibration. Everything can be adjusted in the game under Settings > General.
+
+Needs the small Linux program ls25-ffb. Without it, the mod does nothing. Based on FS22_WheelFFB by egeSlop (MIT license).]]></en>
+        <de><![CDATA[Echtes Force Feedback für Lenkräder unter Linux: Zug zur Mitte, Bodenwellen, Stöße, rauer Untergrund und Motorvibration. Alles lässt sich im Spiel unter Einstellungen > Allgemein einstellen.
+
+Benötigt das kleine Linux-Programm ls25-ffb. Ohne dieses macht die Mod nichts. Basiert auf FS22_WheelFFB von egeSlop (MIT-Lizenz).]]></de>
+        <fr><![CDATA[Véritable retour de force pour volants sous Linux. Réglable en jeu dans Paramètres > Général.
+
+Nécessite le petit programme Linux ls25-ffb. Sans lui, le mod ne fait rien. Basé sur FS22_WheelFFB d'egeSlop (licence MIT).]]></fr>
+        <es><![CDATA[Force feedback real para volantes en Linux. Se ajusta en el juego en Ajustes > General.
+
+Necesita el pequeño programa de Linux ls25-ffb. Sin él, el mod no hace nada. Basado en FS22_WheelFFB de egeSlop (licencia MIT).]]></es>
+        <pl><![CDATA[Prawdziwy force feedback dla kierownic w systemie Linux. Regulacja w grze: Ustawienia > Ogólne.
+
+Wymaga małego programu ls25-ffb dla Linuksa. Bez niego mod nic nie robi. Na podstawie FS22_WheelFFB autorstwa egeSlop (licencja MIT).]]></pl>
+    </description>
+    <iconFilename>icon_linuxFFB.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="l10n/l10n"/>
+    <extraSourceFiles>
+        <sourceFile filename="LinuxFFBSettings.lua"/>
+        <sourceFile filename="LinuxFFB.lua"/>
+    </extraSourceFiles>
+</modDesc>
